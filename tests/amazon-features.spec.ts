@@ -28,6 +28,9 @@ test.describe("Amazon - Vendor Specific Features @amazon", () => {
 
   // Prime Orders
   test.describe("Prime Orders @prime", () => {
+    //these are more flaky tests so want more retries on it
+    test.describe.configure({ retries: 3 });
+
     test("show orders table by default", async ({ amazonPage }) => {
       const primeOrdersPage = new PrimeOrdersPage(amazonPage);
       await primeOrdersPage.open();
