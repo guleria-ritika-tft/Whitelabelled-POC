@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>White Label Portal Demo</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        margin: 0;
+        background: #f4f5f7;
+        color: #1a1a1a;
+      }
+      .container {
+        max-width: 480px;
+        margin: 80px auto;
+        background: #fff;
+        padding: 32px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      }
+      .dashboard-container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 32px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      }
+      h1 {
+        font-size: 22px;
+        margin-bottom: 4px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 0 0 16px 0;
+      }
+      .subtitle {
+        color: #666;
+        margin-bottom: 24px;
+        font-size: 14px;
+      }
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      input[type="text"],
+      input[type="password"],
+      input[type="number"],
+      input[type="date"],
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 14px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: inherit;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 70px;
+      }
+      .radio-group,
+      .checkbox-group {
+        margin-bottom: 14px;
+      }
+      .radio-row,
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 6px;
+        font-size: 14px;
+      }
+      .radio-row input,
+      .checkbox-row input {
+        width: auto;
+        margin: 0;
+      }
+      button {
+        padding: 10px 16px;
+        background: #2451c7;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: #6b7280;
+      }
+      button.danger {
+        background: #c0392b;
+      }
+      button:hover {
+        opacity: 0.9;
+      }
+      #login-form button {
+        width: 100%;
+      }
+      #logout-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+        background: #555;
+      }
+      .error {
+        color: #c0392b;
+        background: #fdecea;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        margin-bottom: 16px;
+        display: none;
+      }
+      .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+      }
+      .vendor-badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #fff;
+        margin-top: 4px;
+      }
+      .feature-section {
+        margin-bottom: 28px;
+      }
+      .feature-section h2 {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #888;
+        margin-bottom: 12px;
+      }
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 12px;
+      }
+      .feature-card {
+        border: 1px solid #e3e3e3;
+        border-radius: 8px;
+        padding: 16px;
+        cursor: pointer;
+        transition: box-shadow 0.15s;
+      }
+      .feature-card.active {
+        border-color: #2451c7;
+        box-shadow: 0 0 0 2px rgba(36, 81, 199, 0.2);
+      }
+      .feature-card:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .feature-card .icon {
+        font-size: 24px;
+        margin-bottom: 8px;
+        display: block;
+      }
+      .feature-card .name {
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .feature-detail {
+        margin-top: 20px;
+        padding: 20px;
+        background: #f8f9fb;
+        border: 1px solid #e3e3e3;
+        border-radius: 8px;
+        font-size: 14px;
+        display: none;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 14px;
+        font-size: 13px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid #eee;
+      }
+      th {
+        background: #f1f2f5;
+      }
+      .toast {
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: #e8f7ee;
+        color: #1d7a44;
+        border-radius: 6px;
+        font-size: 13px;
+        display: none;
+      }
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        align-items: center;
+        justify-content: center;
+        z-index: 50;
+      }
+      .modal-box {
+        background: #fff;
+        padding: 24px;
+        border-radius: 8px;
+        width: 320px;
+      }
+      .modal-box h3 {
+        margin-top: 0;
+      }
+      .modal-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        margin-top: 16px;
+      }
+      a.external-link {
+        color: #2451c7;
+        font-size: 14px;
+        display: inline-block;
+        margin-bottom: 14px;
+      }
+      .demo-creds {
+        margin-top: 24px;
+        font-size: 12px;
+        color: #888;
+        border-top: 1px solid #eee;
+        padding-top: 16px;
+        line-height: 1.6;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .inline-field {
+        display: flex;
+        gap: 10px;
+      }
+      .inline-field > div {
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LOGIN SCREEN -->
+    <div class="container" id="login-screen" data-testid="login-screen">
+      <h1>White Label Portal</h1>
+      <div class="subtitle">Sign in with your vendor account</div>
+
+      <div class="error" id="login-error" data-testid="login-error"></div>
+
+      <form id="login-form" data-testid="login-form">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          data-testid="username-input"
+          autocomplete="off"
+        />
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          data-testid="password-input"
+          autocomplete="off"
+        />
+
+        <button type="submit" data-testid="login-button">Log In</button>
+      </form>
+
+      <div class="demo-creds">
+        Demo accounts:<br />
+        tft_user / tft123 (TFT)<br />
+        amazon_user / amz123 (Amazon)<br />
+        walmart_user / wal123 (Walmart)
+      </div>
+    </div>
+
+    <!-- DASHBOARD SCREEN -->
+    <div
+      class="dashboard-container hidden"
+      id="dashboard-screen"
+      data-testid="dashboard-screen"
+    >
+      <div class="header-row">
+        <div>
+          <h1 id="welcome-text" data-testid="welcome-text">Welcome</h1>
+          <span
+            class="vendor-badge"
+            id="vendor-badge"
+            data-testid="vendor-badge"
+          ></span>
+        </div>
+        <button id="logout-btn" data-testid="logout-button">Log Out</button>
+      </div>
+
+      <div class="feature-section">
+        <h2>Vendor Features</h2>
+        <div
+          class="feature-grid"
+          id="vendor-features"
+          data-testid="vendor-features"
+        ></div>
+      </div>
+
+      <div class="feature-section">
+        <h2>Common Features</h2>
+        <div
+          class="feature-grid"
+          id="common-features"
+          data-testid="common-features"
+        ></div>
+      </div>
+
+      <div
+        class="feature-detail"
+        id="feature-detail"
+        data-testid="feature-detail"
+      ></div>
+    </div>
+
+    <!-- GENERIC MODAL -->
+    <div class="modal-overlay" id="modal-overlay" data-testid="modal-overlay">
+      <div class="modal-box" data-testid="modal-box">
+        <h3 id="modal-title" data-testid="modal-title">Confirm</h3>
+        <p id="modal-body" data-testid="modal-body"></p>
+        <div class="modal-actions">
+          <button
+            class="secondary"
+            id="modal-cancel"
+            data-testid="modal-cancel-button"
+          >
+            Cancel
+          </button>
+          <button id="modal-confirm" data-testid="modal-confirm-button">
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ---- CONFIG: vendor accounts, branding, and feature sets ----
+      const VENDORS = {
+        tft_user: {
+          password: "tft123",
+          vendorId: "tft",
+          vendorName: "TFT",
+          color: "#7d3cf8",
+          features: [
+            { id: "freight-tracking", icon: "🚚", name: "Freight Tracking" },
+            { id: "carrier-mgmt", icon: "📋", name: "Carrier Management" },
+          ],
+        },
+        amazon_user: {
+          password: "amz123",
+          vendorId: "amazon",
+          vendorName: "Amazon",
+          color: "#ff9900",
+          features: [
+            { id: "prime-orders", icon: "📦", name: "Prime Orders" },
+            { id: "fba-inventory", icon: "🏬", name: "FBA Inventory" },
+            { id: "ads-dashboard", icon: "📈", name: "Ads Dashboard" },
+          ],
+        },
+        walmart_user: {
+          password: "wal123",
+          vendorId: "walmart",
+          vendorName: "Walmart",
+          color: "#0071ce",
+          features: [
+            { id: "store-inventory", icon: "🏪", name: "Store Inventory" },
+            { id: "rollback-pricing", icon: "🏷️", name: "Rollback Pricing" },
+          ],
+        },
+      };
+
+      const COMMON_FEATURES = [
+        { id: "profile", icon: "👤", name: "Profile" },
+        { id: "notifications", icon: "🔔", name: "Notifications" },
+        { id: "support", icon: "💬", name: "Support" },
+      ];
+
+      let currentUser = null;
+
+      const loginScreen = document.getElementById("login-screen");
+      const dashboardScreen = document.getElementById("dashboard-screen");
+      const loginForm = document.getElementById("login-form");
+      const loginError = document.getElementById("login-error");
+      const featureDetail = document.getElementById("feature-detail");
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+        const vendor = VENDORS[username];
+        loginError.style.display = "none";
+
+        if (!vendor || vendor.password !== password) {
+          loginError.textContent = "Invalid username or password.";
+          loginError.style.display = "block";
+          return;
+        }
+
+        currentUser = { username, ...vendor };
+        renderDashboard();
+      });
+
+      document.getElementById("logout-btn").addEventListener("click", () => {
+        currentUser = null;
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+        featureDetail.style.display = "none";
+        dashboardScreen.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
+      });
+
+      function renderDashboard() {
+        loginScreen.classList.add("hidden");
+        dashboardScreen.classList.remove("hidden");
+        featureDetail.style.display = "none";
+
+        document.getElementById("welcome-text").textContent =
+          `Welcome, ${currentUser.username}`;
+
+        const badge = document.getElementById("vendor-badge");
+        badge.textContent = currentUser.vendorName;
+        badge.style.background = currentUser.color;
+        badge.setAttribute("data-vendor-id", currentUser.vendorId);
+
+        const vendorContainer = document.getElementById("vendor-features");
+        vendorContainer.innerHTML = "";
+        currentUser.features.forEach((f) =>
+          vendorContainer.appendChild(buildFeatureCard(f)),
+        );
+
+        const commonContainer = document.getElementById("common-features");
+        commonContainer.innerHTML = "";
+        COMMON_FEATURES.forEach((f) =>
+          commonContainer.appendChild(buildFeatureCard(f)),
+        );
+      }
+
+      function buildFeatureCard(feature) {
+        const card = document.createElement("div");
+        card.className = "feature-card";
+        card.setAttribute("data-testid", `feature-${feature.id}`);
+        card.innerHTML = `<span class="icon">${feature.icon}</span><span class="name">${feature.name}</span>`;
+        card.addEventListener("click", () => {
+          document
+            .querySelectorAll(".feature-card")
+            .forEach((c) => c.classList.remove("active"));
+          card.classList.add("active");
+          openFeature(feature.id);
+        });
+        return card;
+      }
+
+      // ---- modal helper ----
+      function showModal(title, body, onConfirm) {
+        const overlay = document.getElementById("modal-overlay");
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-body").textContent = body;
+        overlay.style.display = "flex";
+        const confirmBtn = document.getElementById("modal-confirm");
+        const cancelBtn = document.getElementById("modal-cancel");
+        const close = () => {
+          overlay.style.display = "none";
+        };
+        confirmBtn.onclick = () => {
+          close();
+          if (onConfirm) onConfirm();
+        };
+        cancelBtn.onclick = close;
+      }
+
+      function showToast(containerEl, message) {
+        const toast = containerEl.querySelector(".toast");
+        if (!toast) return;
+        toast.textContent = message;
+        toast.style.display = "block";
+      }
+
+      // ---- feature panel router ----
+      function openFeature(id) {
+        featureDetail.style.display = "block";
+        featureDetail.setAttribute("data-active-feature", id);
+        featureDetail.innerHTML = FEATURE_TEMPLATES[id]
+          ? FEATURE_TEMPLATES[id]()
+          : `<p>No content configured for "${id}".</p>`;
+        if (FEATURE_HANDLERS[id]) FEATURE_HANDLERS[id]();
+      }
+
+      // ================= FEATURE TEMPLATES =================
+      const FEATURE_TEMPLATES = {
+        "freight-tracking": () => `
+    <h3>Freight Tracking</h3>
+    <label for="tracking-number">Tracking Number</label>
+    <input type="text" id="tracking-number" data-testid="tracking-number-input" placeholder="e.g. TFT-00123" />
+
+    <div class="radio-group" data-testid="carrier-radio-group">
+      <label>Carrier</label>
+      <div class="radio-row"><input type="radio" name="carrier" id="carrier-fedex" value="fedex" data-testid="carrier-fedex-radio" checked><label for="carrier-fedex">FedEx</label></div>
+      <div class="radio-row"><input type="radio" name="carrier" id="carrier-ups" value="ups" data-testid="carrier-ups-radio"><label for="carrier-ups">UPS</label></div>
+      <div class="radio-row"><input type="radio" name="carrier" id="carrier-dhl" value="dhl" data-testid="carrier-dhl-radio"><label for="carrier-dhl">DHL</label></div>
+    </div>
+
+    <button id="track-btn" data-testid="track-button">Track Shipment</button>
+    <a href="https://example.com/carrier-status" target="_blank" class="external-link" data-testid="carrier-site-link">Open carrier site ↗</a>
+
+    <table data-testid="tracking-results-table" style="display:none">
+      <thead><tr><th>Status</th><th>Carrier</th><th>ETA</th></tr></thead>
+      <tbody id="tracking-results-body"></tbody>
+    </table>
+    <div class="toast" data-testid="freight-toast"></div>
+  `,
+
+        "carrier-mgmt": () => `
+    <h3>Carrier Management</h3>
+    <label for="carrier-filter">Filter by status</label>
+    <select id="carrier-filter" data-testid="carrier-status-filter">
+      <option value="all">All</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+    <table data-testid="carrier-table">
+      <thead><tr><th></th><th>Carrier</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" data-testid="carrier-row-checkbox-1"></td><td>FedEx</td><td>Active</td></tr>
+        <tr><td><input type="checkbox" data-testid="carrier-row-checkbox-2"></td><td>UPS</td><td>Active</td></tr>
+        <tr><td><input type="checkbox" data-testid="carrier-row-checkbox-3"></td><td>DHL</td><td>Inactive</td></tr>
+      </tbody>
+    </table>
+    <button id="update-carriers-btn" data-testid="update-carriers-button">Update Selected</button>
+    <div class="toast" data-testid="carrier-toast"></div>
+  `,
+
+        "prime-orders": () => `
+    <h3>Prime Orders</h3>
+    <div class="inline-field">
+      <div>
+        <label for="order-id-search">Order ID</label>
+        <input type="text" id="order-id-search" data-testid="order-id-input" placeholder="Search order id">
+      </div>
+      <div>
+        <label for="order-status-filter">Status</label>
+        <select id="order-status-filter" data-testid="order-status-select">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+        </select>
+      </div>
+    </div>
+    <div class="checkbox-row">
+      <input type="checkbox" id="prime-only" data-testid="prime-only-checkbox">
+      <label for="prime-only">Show Prime only</label>
+    </div>
+    <button id="search-orders-btn" data-testid="search-orders-button">Search</button>
+    <table data-testid="orders-table" style="margin-top:14px">
+      <thead><tr><th>Order ID</th><th>Status</th><th>Prime</th></tr></thead>
+      <tbody>
+        <tr><td>AMZ-1001</td><td>Shipped</td><td>Yes</td></tr>
+        <tr><td>AMZ-1002</td><td>Pending</td><td>No</td></tr>
+        <tr><td>AMZ-1003</td><td>Delivered</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  `,
+
+        "fba-inventory": () => `
+    <h3>FBA Inventory</h3>
+    <label for="sku-input">SKU</label>
+    <input type="text" id="sku-input" data-testid="sku-input" placeholder="e.g. SKU-4521" />
+    <div class="radio-group" data-testid="warehouse-radio-group">
+      <label>Warehouse Region</label>
+      <div class="radio-row"><input type="radio" name="region" id="region-east" value="east" data-testid="region-east-radio" checked><label for="region-east">East</label></div>
+      <div class="radio-row"><input type="radio" name="region" id="region-west" value="west" data-testid="region-west-radio"><label for="region-west">West</label></div>
+    </div>
+    <button id="check-stock-btn" data-testid="check-stock-button">Check Stock</button>
+    <div class="toast" data-testid="fba-toast"></div>
+  `,
+
+        "ads-dashboard": () => `
+    <h3>Ads Dashboard</h3>
+    <div class="inline-field">
+      <div>
+        <label for="date-start">Start Date</label>
+        <input type="date" id="date-start" data-testid="date-start-input">
+      </div>
+      <div>
+        <label for="date-end">End Date</label>
+        <input type="date" id="date-end" data-testid="date-end-input">
+      </div>
+    </div>
+    <label for="campaign-select">Campaign</label>
+    <select id="campaign-select" data-testid="campaign-select">
+      <option value="summer-sale">Summer Sale</option>
+      <option value="prime-day">Prime Day</option>
+      <option value="holiday">Holiday Promo</option>
+    </select>
+    <button id="generate-report-btn" data-testid="generate-report-button">Generate Report</button>
+    <a href="https://example.com/ads-console" target="_blank" class="external-link" data-testid="ads-console-link">Open Ads Console ↗</a>
+    <div class="toast" data-testid="ads-toast"></div>
+  `,
+
+        "store-inventory": () => `
+    <h3>Store Inventory</h3>
+    <div class="inline-field">
+      <div>
+        <label for="store-number">Store Number</label>
+        <input type="text" id="store-number" data-testid="store-number-input" placeholder="e.g. 2451">
+      </div>
+      <div>
+        <label for="state-select">State</label>
+        <select id="state-select" data-testid="state-select">
+          <option value="AR">Arkansas</option>
+          <option value="TX">Texas</option>
+          <option value="CA">California</option>
+        </select>
+      </div>
+    </div>
+    <div class="checkbox-row">
+      <input type="checkbox" id="low-stock-only" data-testid="low-stock-checkbox">
+      <label for="low-stock-only">Low stock only</label>
+    </div>
+    <button id="search-store-btn" data-testid="search-store-button">Search</button>
+    <div class="toast" data-testid="store-toast"></div>
+  `,
+
+        "rollback-pricing": () => `
+    <h3>Rollback Pricing</h3>
+    <label for="product-id">Product ID</label>
+    <input type="text" id="product-id" data-testid="product-id-input" placeholder="e.g. WAL-9981">
+    <div class="radio-group" data-testid="discount-type-radio-group">
+      <label>Discount Type</label>
+      <div class="radio-row"><input type="radio" name="discount-type" id="discount-percent" value="percent" data-testid="discount-percent-radio" checked><label for="discount-percent">Percent</label></div>
+      <div class="radio-row"><input type="radio" name="discount-type" id="discount-fixed" value="fixed" data-testid="discount-fixed-radio"><label for="discount-fixed">Fixed Amount</label></div>
+    </div>
+    <label for="discount-value">Discount Value</label>
+    <input type="number" id="discount-value" data-testid="discount-value-input" placeholder="e.g. 10">
+    <button id="apply-rollback-btn" data-testid="apply-rollback-button">Apply Rollback</button>
+  `,
+
+        profile: () => `
+    <h3>Profile</h3>
+    <div class="inline-field">
+      <div>
+        <label for="full-name">Full Name</label>
+        <input type="text" id="full-name" data-testid="full-name-input" placeholder="Your name">
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="text" id="email" data-testid="email-input" placeholder="you@example.com">
+      </div>
+    </div>
+    <div class="radio-group" data-testid="account-type-radio-group">
+      <label>Account Type</label>
+      <div class="radio-row"><input type="radio" name="acct-type" id="acct-individual" value="individual" data-testid="acct-individual-radio" checked><label for="acct-individual">Individual</label></div>
+      <div class="radio-row"><input type="radio" name="acct-type" id="acct-business" value="business" data-testid="acct-business-radio"><label for="acct-business">Business</label></div>
+    </div>
+    <label for="timezone-select">Timezone</label>
+    <select id="timezone-select" data-testid="timezone-select">
+      <option value="ist">IST (UTC+5:30)</option>
+      <option value="pst">PST (UTC-8:00)</option>
+      <option value="est">EST (UTC-5:00)</option>
+    </select>
+    <div class="checkbox-row">
+      <input type="checkbox" id="newsletter-opt-in" data-testid="newsletter-checkbox" checked>
+      <label for="newsletter-opt-in">Subscribe to newsletter</label>
+    </div>
+    <label for="avatar-upload">Profile Picture</label>
+    <input type="file" id="avatar-upload" data-testid="avatar-upload-input">
+    <button id="save-profile-btn" data-testid="save-profile-button">Save Profile</button>
+    <div class="toast" data-testid="profile-toast"></div>
+  `,
+
+        notifications: () => `
+    <h3>Notifications</h3>
+    <div class="checkbox-group" data-testid="notification-checkbox-group">
+      <div class="checkbox-row"><input type="checkbox" id="notif-email" data-testid="notif-email-checkbox" checked><label for="notif-email">Email</label></div>
+      <div class="checkbox-row"><input type="checkbox" id="notif-sms" data-testid="notif-sms-checkbox"><label for="notif-sms">SMS</label></div>
+      <div class="checkbox-row"><input type="checkbox" id="notif-push" data-testid="notif-push-checkbox" checked><label for="notif-push">Push</label></div>
+    </div>
+    <div class="radio-group" data-testid="frequency-radio-group">
+      <label>Frequency</label>
+      <div class="radio-row"><input type="radio" name="frequency" id="freq-instant" value="instant" data-testid="freq-instant-radio" checked><label for="freq-instant">Instant</label></div>
+      <div class="radio-row"><input type="radio" name="frequency" id="freq-daily" value="daily" data-testid="freq-daily-radio"><label for="freq-daily">Daily Digest</label></div>
+      <div class="radio-row"><input type="radio" name="frequency" id="freq-weekly" value="weekly" data-testid="freq-weekly-radio"><label for="freq-weekly">Weekly Digest</label></div>
+    </div>
+    <button id="save-notifications-btn" data-testid="save-notifications-button">Save Preferences</button>
+    <div class="toast" data-testid="notifications-toast"></div>
+  `,
+
+        support: () => `
+    <h3>Support</h3>
+    <label for="support-category">Category</label>
+    <select id="support-category" data-testid="support-category-select">
+      <option value="billing">Billing</option>
+      <option value="technical">Technical</option>
+      <option value="account">Account</option>
+    </select>
+    <label for="support-message">Message</label>
+    <textarea id="support-message" data-testid="support-message-textarea" placeholder="Describe your issue..."></textarea>
+    <label for="support-attachment">Attachment</label>
+    <input type="file" id="support-attachment" data-testid="support-attachment-input">
+    <button id="submit-ticket-btn" data-testid="submit-ticket-button">Submit Ticket</button>
+  `,
+      };
+
+      // ================= FEATURE HANDLERS (wire up buttons after render) =================
+      const FEATURE_HANDLERS = {
+        "freight-tracking": () => {
+          document.getElementById("track-btn").addEventListener("click", () => {
+            const num =
+              document.getElementById("tracking-number").value ||
+              "(none entered)";
+            const carrier = document.querySelector(
+              'input[name="carrier"]:checked',
+            ).value;
+            const table = document.querySelector(
+              '[data-testid="tracking-results-table"]',
+            );
+            const body = document.getElementById("tracking-results-body");
+            body.innerHTML = `<tr><td>In Transit</td><td>${carrier.toUpperCase()}</td><td>2 days</td></tr>`;
+            table.style.display = "table";
+            showToast(
+              featureDetail,
+              `Tracking "${num}" via ${carrier.toUpperCase()}`,
+            );
+          });
+        },
+
+        "carrier-mgmt": () => {
+          document
+            .getElementById("update-carriers-btn")
+            .addEventListener("click", () => {
+              const checked = document.querySelectorAll(
+                '[data-testid="carrier-table"] input[type=checkbox]:checked',
+              ).length;
+              showToast(featureDetail, `${checked} carrier(s) updated.`);
+            });
+        },
+
+        "fba-inventory": () => {
+          document
+            .getElementById("check-stock-btn")
+            .addEventListener("click", () => {
+              const sku =
+                document.getElementById("sku-input").value || "(none)";
+              showToast(
+                featureDetail,
+                `Stock for ${sku}: 128 units available.`,
+              );
+            });
+        },
+
+        "ads-dashboard": () => {
+          document
+            .getElementById("generate-report-btn")
+            .addEventListener("click", () => {
+              const campaign = document.getElementById("campaign-select").value;
+              showToast(
+                featureDetail,
+                `Report generated for campaign: ${campaign}`,
+              );
+            });
+        },
+
+        "store-inventory": () => {
+          document
+            .getElementById("search-store-btn")
+            .addEventListener("click", () => {
+              const store =
+                document.getElementById("store-number").value || "(none)";
+              showToast(featureDetail, `Inventory loaded for store ${store}.`);
+            });
+        },
+
+        "rollback-pricing": () => {
+          document
+            .getElementById("apply-rollback-btn")
+            .addEventListener("click", () => {
+              const productId =
+                document.getElementById("product-id").value || "(none)";
+              showModal(
+                "Apply Rollback Pricing",
+                `Apply rollback to product ${productId}?`,
+                () => {
+                  showToast(featureDetail, `Rollback applied to ${productId}.`);
+                },
+              );
+            });
+        },
+
+        profile: () => {
+          document
+            .getElementById("save-profile-btn")
+            .addEventListener("click", () => {
+              showToast(featureDetail, "Profile saved successfully.");
+            });
+        },
+
+        notifications: () => {
+          document
+            .getElementById("save-notifications-btn")
+            .addEventListener("click", () => {
+              showToast(featureDetail, "Notification preferences saved.");
+            });
+        },
+
+        support: () => {
+          document
+            .getElementById("submit-ticket-btn")
+            .addEventListener("click", () => {
+              showModal(
+                "Ticket Submitted",
+                "Your support ticket has been submitted. We'll respond within 24 hours.",
+                null,
+              );
+            });
+        },
+      };
+    </script>
+  </body>
+</html>
