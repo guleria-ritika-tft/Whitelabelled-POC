@@ -189,7 +189,6 @@ whitelabel-POC/
 │   └── loginHelper.ts              # Shared loginAsVendor(page, vendor) helper function
 │
 ├── .env                            # Environment variables (gitignored)
-├── .env.example                    # Template for .env
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
