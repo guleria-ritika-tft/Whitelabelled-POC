@@ -1,6 +1,6 @@
 export const commonFeaturesData = {
-  name: "Ritika Guleria",
-  email: "guleria.ritika@gmail.com",
+  name: process.env.PROFILE_NAME ?? "Anonymous name",
+  email: process.env.PROFILE_EMAIL ?? "No email",
   businessAccountType: "business" as const,
   individualAccountType: "individual" as const,
   timezoneIST: "ist" as const,

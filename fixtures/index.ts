@@ -1,4 +1,3 @@
-// fixtures/index.ts
 import { test as base, expect, Page } from "@playwright/test";
 import { LoginPage } from "../pages/loginPage";
 import { vendors, VendorConfig } from "../config/vendors.config";
@@ -12,7 +11,7 @@ if (!tft) throw new Error("TFT vendor not found in config");
 if (!amazon) throw new Error("Amazon vendor not found in config");
 if (!walmart) throw new Error("Walmart vendor not found in config");
 
-// defined shape of all fixtures
+//defined shape of all fixtures
 export type TestOptions = {
   tftPage: Page;
   amazonPage: Page;

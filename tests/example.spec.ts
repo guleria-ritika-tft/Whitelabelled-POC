@@ -1,4 +1,5 @@
-// tests/example.spec.ts
+//It is not used in the current POC. Tests written were for practice demo purpose as example.spec.ts added bydefault by playwright
+
 import { test, expect } from "@playwright/test";
 import { vendors } from "../config/vendors.config";
 import { LoginPage } from "../pages/loginPage";

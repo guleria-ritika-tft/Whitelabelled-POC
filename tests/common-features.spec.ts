@@ -7,7 +7,7 @@ import { SupportCardPage } from "../pages/features/supportCardPage";
 import { loginAsVendor } from "../utils/loginHelper";
 import { commonFeaturesData } from "../testdata/common-features.data";
 
-test.describe("Common features for all vendors @smoke", () => {
+test.describe("Common features for all vendors @smoke @common", () => {
   for (const vendor of vendors) {
     test.describe(vendor.vendorName, () => {
       test.beforeEach("Login", async ({ page }) => {
